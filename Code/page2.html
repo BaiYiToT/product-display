@@ -109,6 +109,24 @@
             /* 加粗 */
         }
 
+        /* 标题与价格同行容器 */
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+
+        .title-row .title {
+            flex: 1 1 auto;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .price {
             font-size: 26px; 
             /* 价格大字体 */
@@ -116,8 +134,10 @@
             color: #e53935; 
             /* 红色价格 */
 
-            margin-top: 8px; 
-            /* 上间距 */
+            margin-top: 0;
+            /* 移除顶部间距以垂直居中 */
+            white-space: nowrap;
+            flex: 0 0 auto;
         }
 
         .tag {
@@ -222,12 +242,14 @@
     <!-- 商品内容 -->
     <div class="content">
 
-        <div class="title">陶瓷挂盘千里江山图摆件</div>
-        <!-- 商品名称 -->
+        <div class="title-row">
+            </div><div class="title">陶瓷挂盘千里江山图摆件</div>
+            <!-- 商品名称 -->
 
-        <div class="price">¥388.00</div>
-        <!-- 商品价格 -->
-
+            <div class="price">¥388.00</div>
+            <!-- 商品价格 -->
+        </div>
+        
         <div class="tag">福田斋  匠心独具的轻奢工艺品诞生地</div>
         <!-- 标签 -->
 

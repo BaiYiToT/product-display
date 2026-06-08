@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 移动端适配：让页面在手机上等比例缩放 -->
 
-    <title>纪念品详情页</title> 
+    <title>纪念品详情</title> 
     <!-- 浏览器标签标题 -->
 
     <style>
@@ -67,8 +67,8 @@
             position: relative; 
             /* 用于左右按钮定位 */
 
-            background: #000; 
-            /* 黑色背景 */
+            background: #ffffff; 
+            /* 白色背景 */
 
             overflow: hidden; 
             /* 隐藏溢出 */
@@ -83,78 +83,6 @@
 
             object-fit: cover; 
             /* 图片裁剪适配 */
-        }
-
-        /* 左右切换按钮 */
-
-        .arrow {
-            position: absolute; 
-            /* 绝对定位 */
-
-            top: 50%; 
-            /* 垂直居中 */
-
-            transform: translateY(-50%); 
-            /* 修正居中偏移 */
-
-            background: rgba(0,0,0,0.4); 
-            /* 半透明背景 */
-
-            color: white; 
-            /* 白色图标 */
-
-            border: none; 
-            /* 去边框 */
-
-            padding: 10px; 
-            /* 内边距 */
-
-            cursor: pointer; 
-            /* 手型光标 */
-        }
-
-        .left { left: 10px; } 
-        /* 左按钮位置 */
-
-        .right { right: 10px; } 
-        /* 右按钮位置 */
-
-        /* ====== 缩略图区域 ====== */
-
-        .thumbs {
-            display: flex; 
-            /* 横向排列 */
-
-            gap: 10px; 
-            /* 图片间距 */
-
-            padding: 10px; 
-            /* 内边距 */
-
-            overflow-x: auto; 
-            /* 横向滚动 */
-        }
-
-        .thumbs img {
-            width: 80px; 
-            /* 缩略图宽度 */
-
-            height: 80px; 
-            /* 缩略图高度 */
-
-            object-fit: cover; 
-            /* 裁剪填充 */
-
-            border-radius: 8px; 
-            /* 圆角 */
-
-            border: 2px solid transparent; 
-            /* 默认边框 */
-        }
-
-        .thumbs img.active {
-            border-color: #d4a017; 
-            /* 选中状态金色边框 */
         }
 
         /* ====== 商品信息区 ====== */
@@ -181,6 +109,24 @@
             /* 加粗 */
         }
 
+        /* 标题与价格同行容器 */
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+
+        .title-row .title {
+            flex: 1 1 auto;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .price {
             font-size: 26px; 
             /* 价格大字体 */
@@ -188,8 +134,10 @@
             color: #e53935; 
             /* 红色价格 */
 
-            margin-top: 8px; 
-            /* 上间距 */
+            margin-top: 0;
+            /* 移除顶部间距以垂直居中 */
+            white-space: nowrap;
+            flex: 0 0 auto;
         }
 
         .tag {
@@ -278,64 +226,48 @@
 
     <!-- 顶部栏 -->
     <div class="header">
-        <div class="logo">时光纪念品馆</div>
+        <div class="logo">福田斋</div>
         <!-- 左侧店名 -->
 
-        <div>☰</div>
-        <!-- 右侧菜单按钮 -->
     </div>
 
     <!-- 主图 -->
     <div class="hero">
-        <button class="arrow left" onclick="prev()">‹</button>
-        <!-- 左切换按钮 -->
 
-        <img id="mainImg" src="../Image/1-1.png">
+        <img id="mainImg" src="Image/1-1.jpg">
         <!-- 主展示图片 1:1-->
 
-        <button class="arrow right" onclick="next()">›</button>
-        <!-- 右切换按钮 -->
-    </div>
-
-    <!-- 缩略图 -->
-    <div class="thumbs">
-        <img src="../Image/1-1.png" onclick="setImg(this)">
-        <!-- 缩略图1 1:1-->
-
-        <img src="../Image/1-2.webp" onclick="setImg(this)">
-        <!-- 缩略图2 1:1-->
-
-        <img src="../Image/1-3.webp" onclick="setImg(this)">
-        <!-- 缩略图3 1:1-->
     </div>
 
     <!-- 商品内容 -->
     <div class="content">
 
-        <div class="title">龙腾纪念章</div>
-        <!-- 商品名称 -->
+        <div class="title-row">
+            <div class="title">小口径长筒陶瓷玉净瓶</div>
+            <!-- 商品名称 -->
 
-        <div class="price">¥299.00</div>
-        <!-- 商品价格 -->
+            <div class="price">¥298.00</div>
+            <!-- 商品价格 -->
+        </div>
 
-        <div class="tag">2025 限量版</div>
+        <div class="tag">福田斋  匠心独具的轻奢工艺品诞生地</div>
         <!-- 标签 -->
 
         <div class="desc">
-            采用古法铸造工艺打造，龙纹细节精致，适合作为纪念收藏或礼品赠送。采用古法铸造工艺打造，龙纹细节精致，适合作为纪念收藏或礼品赠送。采用古法铸造工艺打造，龙纹细节精致，适合作为纪念收藏或礼品赠送。采用古法铸造工艺打造，龙纹细节精致，适合作为纪念收藏或礼品赠送。采用古法铸造工艺打造，龙纹细节精致，适合作为纪念收藏或礼品赠送。采用古法铸造工艺打造，龙纹细节精致，适合作为纪念收藏或礼品赠送。
+            景德镇陶瓷大师王莹得意之作“小口径长筒陶瓷玉净瓶”，胎体均匀，色彩淡雅，图画写意，寓意“卓而不染，群而不染”，可插花水培，可家中摆放，可馈赠送礼，皆是不可多得的佳品。瓷器，土质而带水，历火熠而成，土生金，水具金相，寓意财运满满，红红火火，家中不可多得的风水招财摆件。市面上仿品较多，但只以二维码可扫者为真品。
         </div>
         <!-- 商品描述 -->
 
         <!-- 信息区 -->
         <div class="info">
-            <div>材质：合金</div>
+            <div>材质：陶瓷</div>
             <!-- 材质 -->
 
-            <div>工艺：压铸</div>
+            <div>工艺：煅烧</div>
             <!-- 工艺 -->
 
-            <div>重量：120g</div>
-            <!-- 重量 -->
+            <!--<div>重量：120g</div>
+             重量 -->
 
             <div>包装：礼盒</div>
             <!-- 包装 -->
@@ -350,9 +282,7 @@
     <script>
         // ===== 图片数组 =====
         const images = [
-            "../Image/1-1.png",
-            "../Image/1-2.webp",
-            "../Image/1-3.webp"
+            "Image/1-1.jpg",
         ];
 
         // 当前索引
