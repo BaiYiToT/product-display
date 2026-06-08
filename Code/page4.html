@@ -109,6 +109,16 @@
             /* 加粗 */
         }
 
+        /* 标题与价格同行容器 */
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            /* 如果容器过窄允许换行 */
+            flex-wrap: wrap;
+        }
+
         .price {
             font-size: 26px; 
             /* 价格大字体 */
@@ -116,8 +126,9 @@
             color: #e53935; 
             /* 红色价格 */
 
-            margin-top: 8px; 
-            /* 上间距 */
+            margin-top: 0;
+            /* 移除顶部间距以垂直居中 */
+            white-space: nowrap;
         }
 
         .tag {
